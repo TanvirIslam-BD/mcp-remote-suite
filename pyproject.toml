@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-remote-suite"
+version = "0.1.0"
+description = "Production-ready MCP suite over Streamable HTTP: file server, base client, GUI client, and AI host."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "fastmcp>=2.0",
+    "mcp>=1.2",
+    "gradio>=6.0",
+    "openai>=1.30",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+mcp-server = "mcp_remote_suite.server.__main__:main"
+mcp-gui = "mcp_remote_suite.apps.gui:main"
+mcp-host = "mcp_remote_suite.apps.host:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_remote_suite"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
